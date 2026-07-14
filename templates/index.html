@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Stack Recommender </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="grid-backdrop"></div>
+
+<header class="hero">
+  <div class="hero-label">DECODELABS · PROJECT 3</div>
+  <h1>Tech Stack<br>Recommender</h1>
+  <p class="hero-sub">A content-based filtering engine that maps your raw skills to the tech career paths they're closest to, no history required, just angular alignment.</p>
+</header>
+
+<section class="pipeline" id="pipeline">
+  <div class="pipeline-step" data-step="1">
+    <span class="step-num">01</span>
+    <span class="step-name">Ingestion</span>
+  </div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step" data-step="2">
+    <span class="step-num">02</span>
+    <span class="step-name">Scoring</span>
+  </div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step" data-step="3">
+    <span class="step-num">03</span>
+    <span class="step-name">Sorting</span>
+  </div>
+  <div class="pipeline-arrow">→</div>
+  <div class="pipeline-step" data-step="4">
+    <span class="step-num">04</span>
+    <span class="step-name">Filtering</span>
+  </div>
+</section>
+
+<main class="panel">
+  <div class="panel-header">
+    <h2>Select your skills</h2>
+    <span class="mono-tag" id="skill-count">0 selected</span>
+  </div>
+  <p class="panel-hint">Pick at least 3 for the best match density.</p>
+
+  <div class="skill-grid" id="skill-grid">
+    {% for skill in all_skills %}
+    <button type="button" class="skill-chip" data-skill="{{ skill }}">{{ skill }}</button>
+    {% endfor %}
+  </div>
+
+  <button id="run-btn" class="run-button">
+    <span>Run Matching Engine</span>
+  </button>
+
+  <div id="results" class="results"></div>
+</main>
+
+<footer class="footer">
+  <span>Built with TF-IDF + Cosine Similarity</span>
+  <span class="dot">·</span>
+  <span>Content-Based Filtering</span>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

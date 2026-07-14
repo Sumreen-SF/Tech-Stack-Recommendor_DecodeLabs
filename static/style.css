@@ -1,0 +1,304 @@
+:root {
+  --paper: #F0EEE6;
+  --grid-line: #DAD5C6;
+  --ink: #1C2430;
+  --ink-soft: #4A5568;
+  --blueprint: #2E4A78;
+  --blueprint-soft: #6B87B5;
+  --rust: #BD6239;
+  --rust-soft: #E8C4AE;
+  --success: #4B7A5C;
+  --card-bg: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.grid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+}
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px 40px;
+  text-align: center;
+}
+
+.hero-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--blueprint);
+  border: 1px solid var(--blueprint-soft);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* --- Pipeline strip: the signature element --- */
+.pipeline {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--grid-line);
+  border-radius: 4px;
+  background: var(--card-bg);
+  min-width: 84px;
+  transition: all 0.35s ease;
+}
+
+.pipeline-step.active {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust-soft);
+  transform: translateY(-2px);
+}
+
+.step-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--blueprint-soft);
+}
+
+.pipeline-step.active .step-num { color: var(--rust); }
+
+.step-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.pipeline-step.active .step-name { color: var(--ink); }
+
+.pipeline-arrow {
+  color: var(--grid-line);
+  font-size: 18px;
+}
+
+/* --- Main panel --- */
+.panel {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--grid-line);
+  border-radius: 6px;
+  padding: 36px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.panel-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.mono-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--blueprint);
+}
+
+.panel-hint {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.skill-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--grid-line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skill-chip:hover {
+  border-color: var(--blueprint-soft);
+  color: var(--blueprint);
+}
+
+.skill-chip.selected {
+  background: var(--blueprint);
+  border-color: var(--blueprint);
+  color: #fff;
+}
+
+.run-button {
+  width: 100%;
+  padding: 16px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.run-button:hover { background: var(--blueprint); }
+.run-button:disabled { background: var(--grid-line); cursor: not-allowed; }
+
+.results { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+
+.result-card {
+  border: 1.5px solid var(--grid-line);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  animation: reveal 0.4s ease forwards;
+  opacity: 0;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-left { flex: 1; }
+
+.result-rank {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--rust);
+  margin-bottom: 4px;
+}
+
+.result-role {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.result-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.skill-tag.matched {
+  background: var(--rust-soft);
+  color: #7a3a1c;
+  font-weight: 600;
+}
+
+.result-score {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--success);
+  text-align: right;
+  min-width: 80px;
+}
+
+.result-score-label {
+  font-size: 10px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.cold-start-banner {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--rust);
+  background: var(--rust-soft);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.footer {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding: 20px;
+}
+
+.dot { margin: 0 8px; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 36px; }
+  .pipeline { flex-wrap: wrap; }
+  .result-card { flex-direction: column; align-items: flex-start; }
+  .result-score { text-align: left; }
+}
